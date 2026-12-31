@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Аналитика рынка</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;padding:14px;font:17px -apple-system,system-ui,sans-serif;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}
+h1{font-size:19px;margin:4px 2px 14px}
+.b{display:block;padding:15px 16px;margin:0 0 10px;border-radius:12px;text-decoration:none;text-align:center;font-weight:500;background:var(--tg-theme-button-color,#2481cc);color:var(--tg-theme-button-text-color,#fff)}
+.back{background:var(--tg-theme-secondary-bg-color,#eee);color:var(--tg-theme-text-color,#000)}
+</style></head><body>
+<h1>📊 Аналитика рынка</h1>
+<a class="b" href="https://docs.google.com/spreadsheets/d/1GKTUB98b10CXZ62DzfxA6Se8eiu7Q7lgUyTigN_D9WE/edit" target="_blank" rel="noopener">📈 Динамика цен</a>
+<a class="b" href="https://docs.google.com/spreadsheets/d/1rCVmmTvpsqexOUEdMEWQqOf5e3IKeeU6qLXHWV_PDgY/edit" target="_blank" rel="noopener">🕰 История рынка</a>
+<a class="b" href="https://docs.google.com/spreadsheets/d/1IgirsXljh4bH0sYctGvKIEzuskowcvL2s7vdglHEj74/edit" target="_blank" rel="noopener">⏳ Задержки строительства</a>
+<a class="b" href="https://docs.google.com/spreadsheets/d/15BpQFZj66B6idzW1Q2te7puNtaqobBCLsor_5YxLPvQ/edit" target="_blank" rel="noopener">🏚 Непроданные квартиры</a>
+<a class="b" href="https://docs.google.com/spreadsheets/d/1IdRSMmHHn5mDRK_vvvPG_7CjLmbqEbUOiEPEWXxgfTk/edit" target="_blank" rel="noopener">🧾 Стоимость обслуживания</a>
+<a class="b" href="https://docs.google.com/document/d/1Rwy7qPPqXUmJqirsgWQNpwvmbov1a172vrE5qtTTybw/edit" target="_blank" rel="noopener">💰 Экономика ЖК</a>
+<a class="b" href="https://docs.google.com/spreadsheets/d/1OW4GNGvs28IVIAc4ee8ix0LrM4hpm4bpcu4HAdZb8H4/edit" target="_blank" rel="noopener">📑 Анализ деклараций</a>
+<a class="b back" href="#" id="back">← Назад</a>
+<script>
+var tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();
+document.querySelectorAll('a.b[target]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tg.openLink(a.href);});});
+tg.BackButton.show();tg.BackButton.onClick(function(){tg.close();});}
+document.getElementById('back').addEventListener('click',function(e){e.preventDefault();if(tg)tg.close();else history.back();});
+</script></body></html>
