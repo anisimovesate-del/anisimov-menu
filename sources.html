@@ -20,31 +20,17 @@ async function load() {
   var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12));
   return JSON.parse(new TextDecoder().decode(pt));
 }
-function badge(l) {
-  var p = []; if (l.ok) p.push('✔ проверено'); if (l.n) p.push(l.n); return p.join(' · ');
-}
 function showList() {
-  view = 'list'; document.getElementById('h').textContent = '🏗 Источники застройщиков';
   var c = document.getElementById('c'); c.textContent = '';
-  DATA.groups.forEach(function (g, i) {
-    var a = el('button', 'b', g.name + ' · ' + g.links.length); a.onclick = function () { showCard(i); }; c.appendChild(a);
-  });
-  var f = el('div', 'msg', 'Обновлено ' + DATA.updated + '. Условия перед клиентом сверять с застройщиком.'); c.appendChild(f);
-  var bk = el('button', 'b back', '← Назад'); bk.onclick = onBack; c.appendChild(bk);
-}
-function showCard(i) {
-  view = 'card'; var g = DATA.groups[i];
-  document.getElementById('h').textContent = g.name;
-  var c = document.getElementById('c'); c.textContent = '';
-  g.links.forEach(function (l) {
+  DATA.items.forEach(function (l) {
     var a = el('button', 'b'); a.appendChild(document.createTextNode(l.t));
-    var bd = badge(l); if (bd) { a.appendChild(document.createElement('br')); a.appendChild(el('span', 'n', bd)); }
+    if (l.n) { a.appendChild(document.createElement('br')); a.appendChild(el('span', 'n', l.n)); }
     a.onclick = function () { openUrl(l.u); }; c.appendChild(a);
   });
-  var bk = el('button', 'b back', '← К списку'); bk.onclick = onBack; c.appendChild(bk);
-  window.scrollTo(0, 0);
+  c.appendChild(el('div', 'msg', 'Обновлено ' + DATA.updated + '. Условия перед клиентом сверять с застройщиком.'));
+  var bk = el('button', 'b back', '← Назад'); bk.onclick = closeApp; c.appendChild(bk);
 }
-function onBack() { if (view === 'card') showList(); else closeApp(); }
+function onBack() { closeApp(); }
 initApp(onBack);
 load().then(function (d) { DATA = d; showList(); }).catch(function (e) {
   var c = document.getElementById('c'); c.textContent = '';
