@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Источники застройщиков</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css"><script src="app.js"></script>
+</head><body>
+<h1 id="h">🏗 Источники застройщиков</h1>
+<div id="c"><div class="msg">Загрузка…</div></div>
+<script>
+var DATA = null, view = null;
+function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function b64(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a; }
+async function load() {
+  var k = new URLSearchParams(location.search).get('k');
+  if (!k) throw new Error('Откройте это окно из меню бота.');
+  var raw = b64((await (await fetch('data.enc?' + Date.now())).text()).trim());
+  var key = await crypto.subtle.importKey('raw', b64(k), 'AES-GCM', false, ['decrypt']);
+  var pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, key, raw.slice(12));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function badge(l) {
+  var p = []; if (l.ok) p.push('✔ проверено'); if (l.n) p.push(l.n); return p.join(' · ');
+}
+function showList() {
+  view = 'list'; document.getElementById('h').textContent = '🏗 Источники застройщиков';
+  var c = document.getElementById('c'); c.textContent = '';
+  DATA.groups.forEach(function (g, i) {
+    var a = el('button', 'b', g.name + ' · ' + g.links.length); a.onclick = function () { showCard(i); }; c.appendChild(a);
+  });
+  var f = el('div', 'msg', 'Обновлено ' + DATA.updated + '. Условия перед клиентом сверять с застройщиком.'); c.appendChild(f);
+  var bk = el('button', 'b back', '← Назад'); bk.onclick = onBack; c.appendChild(bk);
+}
+function showCard(i) {
+  view = 'card'; var g = DATA.groups[i];
+  document.getElementById('h').textContent = g.name;
+  var c = document.getElementById('c'); c.textContent = '';
+  g.links.forEach(function (l) {
+    var a = el('button', 'b'); a.appendChild(document.createTextNode(l.t));
+    var bd = badge(l); if (bd) { a.appendChild(document.createElement('br')); a.appendChild(el('span', 'n', bd)); }
+    a.onclick = function () { openUrl(l.u); }; c.appendChild(a);
+  });
+  var bk = el('button', 'b back', '← К списку'); bk.onclick = onBack; c.appendChild(bk);
+  window.scrollTo(0, 0);
+}
+function onBack() { if (view === 'card') showList(); else closeApp(); }
+initApp(onBack);
+load().then(function (d) { DATA = d; showList(); }).catch(function (e) {
+  var c = document.getElementById('c'); c.textContent = '';
+  c.appendChild(el('div', 'msg', 'Не удалось открыть список. Откройте его кнопкой в боте.'));
+  var bk = el('button', 'b back', '← Назад'); bk.onclick = closeApp; c.appendChild(bk);
+});
+</script></body></html>

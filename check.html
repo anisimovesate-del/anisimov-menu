@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Проверяю сам</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="style.css"><script src="app.js"></script>
+</head><body>
+<h1>🔎 Проверяю сам</h1>
+<a class="b" data-u="https://xn--80az8a.xn--d1aqf.xn--p1ai/" href="https://xn--80az8a.xn--d1aqf.xn--p1ai/" target="_blank">Наш.дом.рф<br><span class="n">застройщик, сроки, проектные декларации</span></a>
+<a class="b" data-u="https://erzrf.ru/" href="https://erzrf.ru/" target="_blank">ЕРЗ<br><span class="n">рейтинги застройщиков и ЖК</span></a>
+<a class="b" data-u="https://krt.mos.ru/" href="https://krt.mos.ru/" target="_blank">КРТ Москвы<br><span class="n">будущие площадки, статусы</span></a>
+<a class="b" data-u="https://sozd.duma.gov.ru/" href="https://sozd.duma.gov.ru/" target="_blank">Госдума, СОЗД<br><span class="n">закон принят или пока инициатива</span></a>
+<a class="b" data-u="https://pravo.gov.ru/" href="https://pravo.gov.ru/" target="_blank">Портал правовой информации<br><span class="n">опубликован ли закон, когда вступает в силу</span></a>
+<a class="b back" href="#" id="back">← Назад</a>
+<script>
+document.querySelectorAll('a[data-u]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();openUrl(a.dataset.u);});});
+document.getElementById('back').addEventListener('click',function(e){e.preventDefault();closeApp();});
+initApp(closeApp);
+</script></body></html>
