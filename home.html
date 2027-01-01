@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ANISIMOV ESTATE</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+body{margin:0;padding:14px;font:17px -apple-system,system-ui,sans-serif;background:var(--tg-theme-bg-color,#fff);color:var(--tg-theme-text-color,#000)}
+h1{font-size:19px;margin:4px 2px 14px;text-align:center}
+.b{display:block;padding:15px 16px;margin:0 0 10px;border-radius:12px;text-decoration:none;text-align:center;font-weight:500;background:var(--tg-theme-button-color,#2481cc);color:var(--tg-theme-button-text-color,#fff)}
+.s{background:var(--tg-theme-secondary-bg-color,#eee);color:var(--tg-theme-text-color,#000)}
+.r{display:flex;gap:10px}.r .b{flex:1}
+</style></head><body>
+<h1>ANISIMOV ESTATE</h1>
+<a class="b" href="index.html">📊 Аналитика рынка</a>
+<a class="b" href="projects.html">🚀 Старты и проекты</a>
+<a class="b ext" href="https://docs.google.com/spreadsheets/d/13P1Gkt6QDn6gwhe8ZVH0wn_CCaqAgOFQ9xdx3iRtBYA/edit">🎬 Библиотека контента</a>
+<a class="b" id="src" href="sources.html">🏗 Источники застройщиков</a>
+<a class="b ext" href="https://docs.google.com/spreadsheets/d/1BqyFM04h1IhPsOecRwKBhg9D4GBMtJAXA22HYRklvLQ/edit">🏷 Акции</a>
+<a class="b" href="check.html">🔎 Проверяю сам</a>
+<div class="r">
+<a class="b s ext" href="https://docs.google.com/spreadsheets/d/1or19DcE4LruFcb8WpDOpRLoTyvTc3T73HYBaUcp4Z9E/edit#gid=584292151">Ипотека Тренд</a>
+<a class="b s ext" href="https://docs.google.com/spreadsheets/d/1Mw4FVozQMVBtWHyxH9iNPj5j9YZ0puCCuVqiei80qUE/edit#gid=848383486">Рассрочки Тренд</a>
+</div>
+<script>
+var tg=window.Telegram&&Telegram.WebApp;
+var q=new URLSearchParams(location.search),k=q.get('k'),v=q.get('v')||'';
+document.querySelectorAll('a.b:not(.ext)').forEach(function(a){
+ var u=a.getAttribute('href');var p=[];
+ if(a.id==='src'&&k)p.push('k='+encodeURIComponent(k));
+ if(v)p.push('v='+encodeURIComponent(v));
+ if(p.length)a.setAttribute('href',u+'?'+p.join('&'));});
+if(tg){tg.ready();tg.expand();
+document.querySelectorAll('a.ext').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tg.openLink(a.href);});});}
+</script></body></html>
