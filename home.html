@@ -27,9 +27,9 @@ var tg=window.Telegram&&Telegram.WebApp;
 var q=new URLSearchParams(location.search),k=q.get('k'),v=q.get('v')||'';
 document.querySelectorAll('a.b:not(.ext)').forEach(function(a){
  var u=a.getAttribute('href');var p=[];
- if(a.id==='src'&&k)p.push('k='+encodeURIComponent(k));
+ if(k)p.push('k='+encodeURIComponent(k));
  if(v)p.push('v='+encodeURIComponent(v));
  if(p.length)a.setAttribute('href',u+'?'+p.join('&'));});
-if(tg){tg.ready();tg.expand();
+if(tg){tg.ready();tg.expand();tg.BackButton.hide();
 document.querySelectorAll('a.ext').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tg.openLink(a.href);});});}
 </script></body></html>

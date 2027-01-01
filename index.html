@@ -18,11 +18,9 @@ h1{font-size:19px;margin:4px 2px 14px}
 <a class="b" href="https://docs.google.com/spreadsheets/d/1IdRSMmHHn5mDRK_vvvPG_7CjLmbqEbUOiEPEWXxgfTk/edit" target="_blank" rel="noopener">🧾 Стоимость обслуживания</a>
 <a class="b" href="https://docs.google.com/document/d/1Rwy7qPPqXUmJqirsgWQNpwvmbov1a172vrE5qtTTybw/edit" target="_blank" rel="noopener">💰 Экономика ЖК</a>
 <a class="b" href="https://docs.google.com/spreadsheets/d/1OW4GNGvs28IVIAc4ee8ix0LrM4hpm4bpcu4HAdZb8H4/edit" target="_blank" rel="noopener">📑 Анализ деклараций</a>
-<a class="b back" href="#" id="back">← Назад</a>
 <script>
 var tg=window.Telegram&&Telegram.WebApp;
 if(tg){tg.ready();tg.expand();
 document.querySelectorAll('a.b[target]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();tg.openLink(a.href);});});
-tg.BackButton.show();tg.BackButton.onClick(function(){tg.close();});}
-document.getElementById('back').addEventListener('click',function(e){e.preventDefault();if(tg)tg.close();else history.back();});
+tg.BackButton.show();tg.BackButton.onClick(function(){var q=new URLSearchParams(location.search),p=[];if(q.get('k'))p.push('k='+encodeURIComponent(q.get('k')));if(q.get('v'))p.push('v='+encodeURIComponent(q.get('v')));location.href='home.html'+(p.length?'?'+p.join('&'):'');});}
 </script></body></html>

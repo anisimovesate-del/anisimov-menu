@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Источники застройщиков</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-<link rel="stylesheet" href="style.css?v=1798720801"><script src="app.js?v=1798720801"></script>
+<link rel="stylesheet" href="style.css?v=1798787483"><script src="app.js?v=1798787483"></script>
 </head><body>
 <h1 id="h">🏗 Источники застройщиков</h1>
 <div id="c"><div class="msg">Загрузка…</div></div>
@@ -28,13 +28,11 @@ function showList() {
     a.onclick = function () { openUrl(l.u); }; c.appendChild(a);
   });
   c.appendChild(el('div', 'msg', 'Обновлено ' + DATA.updated + '. Условия перед клиентом сверять с застройщиком.'));
-  var bk = el('button', 'b back', '← Назад'); bk.onclick = closeApp; c.appendChild(bk);
 }
 function onBack() { closeApp(); }
 initApp(onBack);
 load().then(function (d) { DATA = d; showList(); }).catch(function (e) {
   var c = document.getElementById('c'); c.textContent = '';
   c.appendChild(el('div', 'msg', 'Не удалось открыть список. Откройте его кнопкой в боте.'));
-  var bk = el('button', 'b back', '← Назад'); bk.onclick = closeApp; c.appendChild(bk);
 });
 </script></body></html>
